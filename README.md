@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** Synthetic aircraft state, airspace graph, scenario clock, separation checker. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use offline toy trajectories and simplified synthetic airspace; calculate simulated conflicts and display them, without real flight instructions or real-world operations claims.
+
+### Executable acceptance workload
+Replay generated trajectories including conflict and nonconflict cases; compare geometric checks to independent oracle.
+
+### Formal obligations
+Finite positions, deterministic event trace and correct conflict classification within simplified model. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Simulated updates/sec, detection lag and memory. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
